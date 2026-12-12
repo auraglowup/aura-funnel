@@ -1,0 +1,10 @@
+{
+  "$comment": "Ad landings: /start/<angle>. Pick the angle in the ad URL (e.g. /tr/start/nose?utm_content=...). No before/after imagery (ads policy, §14.8). `category` only hints the quiz; it is not preselected.",
+  "default": "harmony",
+  "angles": {
+    "harmony": { "eyebrowKey": "webLandHarmonyEyebrow", "titleKey": "webLandHarmonyTitle", "subKey": "webLandHarmonySub", "image": "/assets/images/girl_first.webp" },
+    "nose": { "eyebrowKey": "webLandNoseEyebrow", "titleKey": "webLandNoseTitle", "subKey": "webLandNoseSub", "image": "/assets/images/girl_first.webp" },
+    "lips": { "eyebrowKey": "webLandLipsEyebrow", "titleKey": "webLandLipsTitle", "subKey": "webLandLipsSub", "image": "/assets/images/girl_first.webp" },
+    "youthful": { "eyebrowKey": "webLandYouthEyebrow", "titleKey": "webLandYouthTitle", "subKey": "webLandYouthSub", "image": "/assets/images/girl_first.webp" }
+  }
+}

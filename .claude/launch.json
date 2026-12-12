@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "aura-funnel-prod", "runtimeExecutable": "npx", "runtimeArgs": ["next", "start", "-p", "3457"], "port": 3457 },
+    { "name": "aura-funnel-dev", "runtimeExecutable": "npx", "runtimeArgs": ["next", "dev", "-p", "3459"], "port": 3459 }
+  ]
+}

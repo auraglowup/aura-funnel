@@ -1,0 +1,174 @@
+{
+  "$comment": "Web funnel quiz. Order, copy keys and options live here; add, remove or reorder steps without code changes. Text is message keys (messages/*.json, messages/web/*.json). Answers are personalization only — they never change the Face Harmony analysis.",
+  "steps": [
+    {
+      "id": "age",
+      "type": "single",
+      "field": "ageRange",
+      "titleKey": "obAgeTitle",
+      "options": [
+        { "id": "18–24", "labelKey": "obAge1824" },
+        { "id": "25–34", "labelKey": "obAge2534" },
+        { "id": "35–44", "labelKey": "obAge3544" },
+        { "id": "45–54", "labelKey": "obAge4554" },
+        { "id": "55+", "labelKey": "obAge55" }
+      ]
+    },
+    {
+      "id": "category",
+      "type": "single",
+      "field": "category",
+      "titleKey": "obCategoryTitle",
+      "options": [
+        { "id": "surgical", "labelKey": "obCategorySurgical", "subKey": "obCategorySurgicalSub", "icon": "stethoscope" },
+        { "id": "nonsurgical", "labelKey": "obCategoryNonSurgical", "subKey": "obCategoryNonSurgicalSub", "icon": "flower" },
+        { "id": "makeup", "labelKey": "obCategoryMakeup", "subKey": "obCategoryMakeupSub", "icon": "brush" }
+      ]
+    },
+    {
+      "id": "procedures",
+      "type": "multi",
+      "field": "procedures",
+      "titleKey": "obProceduresTitle",
+      "subtitleKey": "obProceduresSub",
+      "optionsBy": "category",
+      "groups": {
+        "surgical": [
+          { "id": "rhinoplasty", "labelKey": "proc_rhinoplasty" },
+          { "id": "facelift", "labelKey": "proc_facelift" },
+          { "id": "blepharoplasty", "labelKey": "proc_blepharoplasty" },
+          { "id": "liposuction", "labelKey": "proc_liposuction" },
+          { "id": "breast", "labelKey": "proc_breast" }
+        ],
+        "nonsurgical": [
+          { "id": "botox", "labelKey": "proc_botox" },
+          { "id": "fillers", "labelKey": "proc_fillers" },
+          { "id": "laser", "labelKey": "proc_laser" },
+          { "id": "chemical_peel", "labelKey": "proc_chemical_peel" },
+          { "id": "microneedling", "labelKey": "proc_microneedling" }
+        ],
+        "makeup": [
+          { "id": "contouring", "labelKey": "proc_contouring" },
+          { "id": "eye_makeup", "labelKey": "proc_eye_makeup" },
+          { "id": "foundation", "labelKey": "proc_foundation" },
+          { "id": "bridal", "labelKey": "proc_bridal" },
+          { "id": "editorial", "labelKey": "proc_editorial" }
+        ]
+      }
+    },
+    {
+      "id": "info_harmony",
+      "type": "info",
+      "titleKey": "webQzInfoHarmonyTitle",
+      "bodyKey": "webQzInfoHarmonyBody",
+      "illustration": "face_map",
+      "chips": ["webFhWhatSym", "webFhWhatProp", "webFhWhatHarmony"]
+    },
+    {
+      "id": "skin_tone",
+      "type": "single",
+      "field": "skinTone",
+      "titleKey": "obSkinToneTitle",
+      "options": [
+        { "id": "light", "labelKey": "obToneLight", "swatch": "#FDECD0" },
+        { "id": "medium_light", "labelKey": "obToneMediumLight", "swatch": "#E8C49A" },
+        { "id": "medium", "labelKey": "obToneMedium", "swatch": "#C89060" },
+        { "id": "medium_dark", "labelKey": "obToneMediumDark", "swatch": "#A0623A" },
+        { "id": "dark", "labelKey": "obToneDark", "swatch": "#7A3C20" },
+        { "id": "deep", "labelKey": "obToneDeep", "swatch": "#4A1C0A" }
+      ]
+    },
+    {
+      "id": "skin_type",
+      "type": "single",
+      "field": "skinType",
+      "titleKey": "obSkinTypeTitle",
+      "options": [
+        { "id": "dry", "labelKey": "obTypeDry", "subKey": "obTypeDrySub", "icon": "droplet" },
+        { "id": "oily", "labelKey": "obTypeOily", "subKey": "obTypeOilySub", "icon": "dot" },
+        { "id": "combo", "labelKey": "obTypeCombo", "subKey": "obTypeComboSub", "icon": "columns" },
+        { "id": "sensitive", "labelKey": "obTypeSensitive", "subKey": "obTypeSensitiveSub", "icon": "heart" },
+        { "id": "normal", "labelKey": "obTypeNormal", "subKey": "obTypeNormalSub", "icon": "check" }
+      ]
+    },
+    {
+      "id": "experience",
+      "type": "single",
+      "field": "experience",
+      "titleKey": "webQzExperienceTitle",
+      "options": [
+        { "id": "never", "labelKey": "webQzExperienceNever", "icon": "sparkles" },
+        { "id": "nonsurgical", "labelKey": "webQzExperienceNonSurgical", "icon": "flower" },
+        { "id": "surgical", "labelKey": "webQzExperienceSurgical", "icon": "stethoscope" },
+        { "id": "both", "labelKey": "webQzExperienceBoth", "icon": "layers" }
+      ]
+    },
+    {
+      "id": "priority",
+      "type": "multi",
+      "field": "priority",
+      "maxSelect": 2,
+      "titleKey": "webQzPriorityTitle",
+      "subtitleKey": "webQzPrioritySub",
+      "options": [
+        { "id": "natural", "labelKey": "webQzPriorityNatural", "icon": "leaf" },
+        { "id": "safety", "labelKey": "webQzPrioritySafety", "icon": "shield" },
+        { "id": "recovery", "labelKey": "webQzPriorityRecovery", "icon": "clock" },
+        { "id": "budget", "labelKey": "webQzPriorityBudget", "icon": "wallet" }
+      ]
+    },
+    {
+      "id": "goal",
+      "type": "single",
+      "field": "goal",
+      "titleKey": "obGoalTitle",
+      "options": [
+        { "id": "event", "labelKey": "obGoalEvent", "subKey": "obGoalEventSub", "icon": "party" },
+        { "id": "long_term", "labelKey": "obGoalLongTerm", "subKey": "obGoalLongTermSub", "icon": "heart" },
+        { "id": "curious", "labelKey": "obGoalCurious", "subKey": "obGoalCuriousSub", "icon": "compass" }
+      ]
+    },
+    {
+      "id": "info_privacy",
+      "type": "info",
+      "titleKey": "webQzInfoPrivacyTitle",
+      "bodyKey": "webQzInfoPrivacyBody",
+      "illustration": "shield",
+      "chips": ["webQzInfoPrivacyChip1", "webQzInfoPrivacyChip2"]
+    },
+    {
+      "id": "plan",
+      "type": "plan",
+      "titleKey": "obPlanTitle"
+    },
+    {
+      "id": "ready",
+      "type": "transition",
+      "titleKey": "webQzReadyTitle",
+      "bodyKey": "webQzReadyBody",
+      "ctaKey": "webQzReadyCta"
+    }
+  ],
+  "micro": [
+    {
+      "id": "expectation",
+      "atStage": 1,
+      "titleKey": "webQzMicroExpectationTitle",
+      "options": [
+        { "id": "subtle", "labelKey": "webQzMicroExpectationSubtle" },
+        { "id": "visible", "labelKey": "webQzMicroExpectationVisible" },
+        { "id": "unsure", "labelKey": "webQzMicroExpectationUnsure" }
+      ]
+    },
+    {
+      "id": "share",
+      "atStage": 2,
+      "titleKey": "webQzMicroShareTitle",
+      "options": [
+        { "id": "nobody", "labelKey": "webQzMicroShareNobody" },
+        { "id": "close", "labelKey": "webQzMicroShareClose" },
+        { "id": "doctor", "labelKey": "webQzMicroShareDoctor" }
+      ]
+    }
+  ]
+}
