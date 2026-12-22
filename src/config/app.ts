@@ -30,7 +30,7 @@ export const LEGAL_URLS = {
   kvkk: '/kvkk',
 } as const;
 
-export const LEGAL_CONTACT_EMAIL = 'seckindesign@proton.me';
+export const LEGAL_CONTACT_EMAIL = 'auraglowup@proton.me';
 
 /** Bump when the legal texts change; shown on every legal page. */
 export const LEGAL_UPDATED = '2026-12-22';
