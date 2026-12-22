@@ -48,7 +48,7 @@ export function generationErrorAction(
   feature: GenerationFeature = 'procedure',
   maxProcedures?: number,
 ): GenerationErrorAction {
-  if (code === 'CREDIT_REQUIRED' || code === 'PRO_REQUIRED') return { kind: 'paywall' };
+  if (code === 'CREDIT_REQUIRED' || code === 'PRO_REQUIRED' || code === 'PRO_REQUIRED_MULTI') return { kind: 'paywall' };
   const retryable = code === 'MODERATION_FETCH_ERROR' || code === 'OUTPUT_MODERATION' || code === 'CONCURRENT_LIMIT';
   if (code === 'TOO_MANY_PROCEDURES' && maxProcedures !== undefined) {
     return { kind: 'message', key: TOO_MANY_KEY, retryable: false, values: { max: maxProcedures } };

@@ -36,6 +36,7 @@ export const ERROR_CODES = [
   // throttling / billing / transient
   'CONCURRENT_LIMIT',
   'CREDIT_REQUIRED',
+  'PRO_REQUIRED_MULTI',
   'MODERATION_FETCH_ERROR',
   'OUTPUT_MODERATION',
   'MODEL_BUSY',
