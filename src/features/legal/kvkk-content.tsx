@@ -44,8 +44,9 @@ export function KvkkContent({ locale }: { locale: Locale }) {
         <h2>3. Hukuki sebepler</h2>
         <p>
           KVKK m.5/2-c (sözleşmenin kurulması ve ifası) ve m.5/2-f (meşru menfaat). Analiz ve pazarlama çerezleri ile pazarlama
-          iletileri için açık rızanız (m.5/1) alınır. Yüz görüntüsü yalnızca simülasyon üretmek için işlenir. Kimlik tespiti veya
-          biyometrik doğrulama amacıyla kullanılmaz.
+          iletileri için açık rızanız (m.5/1) alınır. Yüz görüntüsü yalnızca talep ettiğiniz analiz, görünüm veya simülasyonu üretmek ve
+          güvenlik kontrolleri için işlenir. Kimlik tespiti veya biyometrik doğrulama amacıyla kullanılmaz. Ayrıntılar için{' '}
+          <Link href="/privacy#face-data">Gizlilik Politikası, 4. bölüm</Link>.
         </p>
 
         <h2>4. Aktarım</h2>

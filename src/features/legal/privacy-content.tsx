@@ -80,7 +80,7 @@ function PrivacyTr() {
       <ul>
         <li>İstediğiniz yapay zekâ analizini ve simülasyonu üretmek,</li>
         <li>Ücretsiz kullanım hakkını ve aboneliği yönetmek,</li>
-        <li>Görsellerin güvenlik denetimini yapmak (ör. 18 yaş altı veya uygunsuz içerik kontrolü),</li>
+        <li>Görsellerin güvenlik denetimini yapmak (ör. 18 yaş altı görünen kişi veya uygunsuz içerik kontrolü),</li>
         <li>Hizmeti çalışır ve güvenli tutmak.</li>
       </ul>
       <p>Fotoğraflarınızı reklam, profil çıkarma veya yapay zekâ modeli eğitimi için kullanmayız.</p>
@@ -89,30 +89,51 @@ function PrivacyTr() {
       <ul>
         <li>
           <b>Topladığımız yüz verisi:</b> Yalnızca sizin çektiğiniz veya seçtiğiniz yüz fotoğrafı (selfie). Uygulama Face ID,
-          TrueDepth kamera, ARKit veya yüz takibi kullanmaz. Yüz geometrisi, yüz haritası, yüz noktaları veya biyometrik şablon
-          oluşturmaz ve saklamaz. Fotoğraflarınızı kimliğinizi tanımak için kullanmayız.
+          TrueDepth kamera veya ARKit yüz takibi kullanmaz. Sizi tanımlamak için yüz embedding’i veya biyometrik şablon oluşturmaz,
+          saklamaz ya da kullanmaz.
         </li>
         <li>
-          <b>Kullanım:</b> Yüz fotoğrafı yalnızca istediğiniz yüz analizini, glow görünümünü veya estetik işlem simülasyonunu
-          üretmek ve güvenlik denetimi yapmak için kullanılır (fotoğrafın tek bir gerçek kişinin selfiesi olduğunu, 18 yaş altı
-          görünmediğini, uygunsuz içerik veya tanınmış bir kamu figürü içermediğini kontrol etmek). Reklam, profil çıkarma, kimlik
-          tespiti veya yapay zekâ modeli eğitimi için kullanılmaz.
+          <b>Yüz Uyumu analizi:</b> Bu özellikte fotoğraf Google Gemini API’ye gönderilir. Gemini, görünen yüz oranları (ör. yüzün
+          dikey üçte birleri, simetri, cilt görünümü) hakkında yazılı bir değerlendirme ve önerilen seçenekleri döndürür. Bu
+          değerlendirme cihazınızda gösterilir; sunucularımızda saklanmaz ve sizi tanımlamak için kullanılmaz.
         </li>
         <li>
-          <b>Paylaşım:</b> Fotoğraf şifreli bağlantıyla (HTTPS) API sunucumuza (Vercel) gönderilir ve yalnızca sonucu üretmek için
-          fal.ai (görsel üretimi) ve Google Gemini API (yüz analizi, selfie doğrulama, içerik denetimi) tarafından işlenir. Yüz
-          verileri satılmaz ve başka hiçbir üçüncü tarafla paylaşılmaz.
+          <b>Güvenlik kontrolleri:</b> Bir görünüm veya simülasyon üretilmeden önce Google Gemini ile fotoğrafta tek bir yüz
+          olup olmadığını, kişinin 18 yaşından küçük görünüp görünmediğini, uygunsuz içerik bulunup bulunmadığını ve tanınmış bir
+          kamu figürüne benzeyip benzemediğini kontrol edebiliriz. Bu kontroller yalnızca evet/hayır sonuçları ve tahmini bir yaş
+          aralığı döndürür; kim olduğunuzu tespit etmez ve sonuçları saklanmaz.
         </li>
         <li>
-          <b>Saklama yeri:</b> Simülasyon ve görünüm için yüklenen fotoğraf ile sonuç görseli, Supabase üzerindeki erişime kapalı
-          depolamamızda saklanır. Görsellere yalnızca cihaz kimliğinize bağlı, kısa süre sonra geçersiz olan imzalı bağlantılarla
-          erişilir. Yalnızca yüz analizi için gönderilen fotoğraf, analiz sonucu döndükten sonra tarafımızdan saklanmaz.
+          <b>Kullanım:</b> Yüz fotoğraflarını yalnızca istediğiniz analizi, görünümü veya simülasyonu üretmek ve yukarıdaki
+          güvenlik kontrolleri için kullanırız. Reklam, profil çıkarma, kimlik tespiti veya yapay zekâ modeli eğitimi için
+          kullanmayız.
         </li>
         <li>
-          <b>Saklama süresi ve silme:</b> Fotoğraflar ve sonuçlar, geçmişinizde görebilmeniz için siz silene kadar saklanır. Bir
-          sonucu uygulama içinden sildiğinizde, orijinal fotoğraf ve sonuç görseli sunucudan hemen silinir. Tüm yüz verilerinizin
-          silinmesini <Mail /> adresine yazarak isteyebilirsiniz; talepler en geç 30 gün içinde yerine getirilir. Yapay zekâ
-          sağlayıcıları fotoğrafı yalnızca isteğin işlendiği süre boyunca, kendi koşulları çerçevesinde işler.
+          <b>Fotoğrafı alan hizmetler:</b> Fotoğraf şifreli bağlantıyla (HTTPS) gönderilir. Altyapı sağlayıcıları bizim adımıza
+          işler: Vercel (API sunucusu) ve Supabase (depolama ve veritabanı). Yapay zekâ işleyicileri: fal.ai (görsel üretimi;
+          fal.ai’deki bazı modeller Google tarafından sağlanır, bu durumda fotoğraf Google tarafından da işlenir) ve Google Gemini
+          API (analiz, fotoğraf kontrolleri ve içerik denetimi). Yüz verileri satılmaz, reklam için kullanılmaz ve üçüncü
+          tarafların kendi bağımsız ticari amaçları için onlarla paylaşılmaz. Yalnızca yukarıda belirtilen hizmet
+          sağlayıcılarına, istediğiniz işlevi sunmak için gerektiği ölçüde aktarılır.
+        </li>
+        <li>
+          <b>Saklama yeri:</b> Görünüm ve simülasyon için yüklenen fotoğraflar ile sonuç görselleri Supabase depolamamızda
+          saklanır. Uygulama bunları sunucumuzun oluşturduğu, 1 saat geçerli geçici bağlantılarla açar. Yalnızca Yüz Uyumu analizi
+          için gönderilen fotoğraflar tarafımızdan saklanmaz.
+        </li>
+        <li>
+          <b>Saklama süresi ve silme:</b> Görünüm ve simülasyon fotoğrafları ile sonuçları, geçmişinizde görebilmeniz için siz
+          silene kadar saklanır. Bir sonucu uygulamada sildiğinizde geçmişinizden kaldırılır ve orijinal fotoğrafı ile sonuç
+          görselinin depolamamızdan silinmesi başlatılır. Görsel içermeyen bir kayıt (ör. zaman bilgisi, seçilen seçenekler ve
+          fotoğrafın bir özet değeri/hash) kalabilir. Reddedilen veya tamamlanamayan bir istek için yüklenen fotoğraflar
+          depolamamızda kalabilir. Tüm fotoğraflarınızın silinmesini <Mail /> adresine yazarak isteyebilirsiniz; talepleri 30 gün
+          içinde yerine getiririz.
+        </li>
+        <li>
+          <b>Yapay zekâ sağlayıcılarında saklama:</b> fal.ai, istek girdilerini ve çıktılarını varsayılan olarak 90 güne kadar
+          istek geçmişinde tutar; ürettiği görseller fal.ai’nin dosya sunucusunda kendi koşullarına göre saklanır. Google, Gemini
+          API istek ve yanıtlarını kendi koşullarına göre saklar; ücretli API kullanımında bu süre, yalnızca kötüye kullanımı
+          tespit etmek amacıyla en fazla 55 gündür.
         </li>
       </ul>
 
@@ -154,13 +175,13 @@ function PrivacyTr() {
 
       <h2>7. Saklama ve silme</h2>
       <p>
-        Fotoğraflar ve sonuçlar, geçmişinizde görebilmeniz için saklanır. Bir sonucu uygulama içinden sildiğinizde ilgili görseller
-        sunucudan da silinir. Tüm verilerinizin silinmesini <Mail /> adresine yazarak isteyebilirsiniz. Uygulamayı silmek veya
-        tarayıcı verilerini temizlemek cihazınızdaki verileri siler.
+        Fotoğrafların ve sonuçların saklanması ve silinmesi <a href="#face-data">4. bölümde</a> açıklanmıştır. Tüm
+        verilerinizin silinmesini <Mail /> adresine yazarak isteyebilirsiniz. Uygulamayı silmek veya tarayıcı verilerini
+        temizlemek cihazınızdaki verileri siler.
       </p>
 
       <h2>8. Yaş sınırı</h2>
-      <p>Hizmet 18 yaş ve üzeri kullanıcılar içindir. 18 yaşından küçük olduğu tespit edilen kişilerin fotoğrafları işlenmez.</p>
+      <p>Hizmet 18 yaş ve üzeri kullanıcılar içindir ve kullanmadan önce 18 yaşında veya daha büyük olduğunuzu onaylamanız gerekir. Yalnızca kendi fotoğrafınızı veya açık rızasını aldığınız yetişkin birinin fotoğrafını yükleyin; 18 yaşından küçüklerin fotoğraflarını yüklemeyin.</p>
 
       <h2>9. Haklarınız</h2>
       <p>
@@ -246,7 +267,7 @@ function PrivacyEn() {
       <ul>
         <li>To produce the AI analysis and simulation you request,</li>
         <li>To manage the free use and your subscription,</li>
-        <li>To run safety checks on images (e.g. under-18 and inappropriate content),</li>
+        <li>To run safety checks on images (e.g. people who appear to be under 18, or inappropriate content),</li>
         <li>To keep the Service working and secure.</li>
       </ul>
       <p>We do not use your photos for advertising, profiling or training AI models.</p>
@@ -255,30 +276,49 @@ function PrivacyEn() {
       <ul>
         <li>
           <b>Face data we collect:</b> only the photo of your face (selfie) that you take or choose. The app does not use Face
-          ID, the TrueDepth camera, ARKit or face tracking. It does not create or store facial geometry, face maps, facial
-          landmarks or biometric templates. We do not use your photos to recognize who you are.
+          ID, the TrueDepth camera or ARKit face tracking. It does not create, store or use facial embeddings or biometric
+          templates to identify you.
         </li>
         <li>
-          <b>Use:</b> the face photo is used only to produce the face analysis, glow look or aesthetic procedure simulation you
-          ask for, and for safety checks (that the photo is a real selfie of one person, that the person does not appear to be
-          under 18, and that it has no inappropriate content or well-known public figure). It is not used for advertising,
-          profiling, identification or training AI models.
+          <b>Face Harmony analysis:</b> for this feature, the photo is sent to the Google Gemini API, which returns a written
+          assessment of visible facial proportions (for example facial thirds, symmetry and skin appearance) and suggested
+          options. This assessment is shown on your device. It is not stored on our servers and is not used to identify you.
         </li>
         <li>
-          <b>Sharing:</b> the photo is sent over an encrypted connection (HTTPS) to our API server (Vercel) and processed only to
-          produce your result by fal.ai (image generation) and the Google Gemini API (face analysis, selfie validation and
-          content moderation). Face data is never sold and is not shared with any other third party.
+          <b>Safety checks:</b> before a look or simulation is generated, we may use Google Gemini to check whether the photo
+          shows one face, whether the person appears to be under 18, whether it contains inappropriate content and whether it
+          appears to show a well-known public figure. These checks return only yes/no results and an estimated age range. They
+          do not identify who you are, and their results are not stored.
         </li>
         <li>
-          <b>Where it is stored:</b> the photo uploaded for a simulation or look and its result image are stored in our private
-          Supabase storage. They can only be opened through signed links tied to your device ID that expire after a short time. A
-          photo sent only for face analysis is not stored by us after the analysis is returned.
+          <b>Use:</b> we use face photos only to produce the analysis, look or simulation you ask for and for the safety checks
+          above. We do not use them for advertising, profiling, identifying you or training AI models.
         </li>
         <li>
-          <b>Retention and deletion:</b> photos and results are kept until you delete them, so you can see them in your history.
-          When you delete a result in the app, its original photo and result image are deleted from the server immediately. You
-          can ask us to delete all your face data by writing to <Mail />; we complete requests within 30 days. AI providers
-          process the photo only for as long as it takes to handle the request, under their own terms.
+          <b>Services that receive the photo:</b> the photo is sent over an encrypted connection (HTTPS). Infrastructure
+          providers process it on our behalf: Vercel (API server) and Supabase (storage and database). AI processors: fal.ai
+          (image generation; some models on fal.ai are provided by Google, in which case Google also processes the photo) and
+          the Google Gemini API (analysis, photo checks and content moderation). Face data is not sold, used for advertising, or shared
+          with third parties for their independent commercial purposes. It is disclosed only to the service providers
+          identified above, as necessary to provide the requested functionality.
+        </li>
+        <li>
+          <b>Where it is stored:</b> photos uploaded for looks and simulations, and their result images, are stored in our
+          Supabase storage. The app opens them through temporary links, valid for 1 hour, created by our server. Photos sent
+          only for Face Harmony analysis are not stored by us.
+        </li>
+        <li>
+          <b>Retention and deletion:</b> photos and results for looks and simulations are kept until you delete them, so you can
+          see them in your history. When you delete a result in the app, it is removed from your history and deletion of its
+          original photo and result image from our storage is started. A record without the image (for example timestamps, the
+          selected options and a hash of the photo) may remain. Photos uploaded for a request that was rejected or could not be
+          completed may remain in our storage. You can ask us to delete all your photos by writing to <Mail />; we complete
+          requests within 30 days.
+        </li>
+        <li>
+          <b>Retention by AI providers:</b> fal.ai keeps request inputs and outputs in its request history for up to 90 days by
+          default, and the images it generates are kept on fal.ai’s file servers under its terms. Google keeps Gemini API
+          prompts and responses under its terms; for paid API use this is up to 55 days, only to detect abuse.
         </li>
       </ul>
 
@@ -320,13 +360,13 @@ function PrivacyEn() {
 
       <h2>7. Retention and deletion</h2>
       <p>
-        Photos and results are kept so you can see them in your history. When you delete a result in the app, its images are
-        deleted from the server too. You can ask us to delete all your data by writing to <Mail />. Deleting the app or clearing
-        your browser data removes the data stored on your device.
+        How photos and results are kept and deleted is explained in <a href="#face-data">Section 4</a>. You can ask us to
+        delete all your data by writing to <Mail />. Deleting the app or clearing your browser data removes the data stored on
+        your device.
       </p>
 
       <h2>8. Age limit</h2>
-      <p>The Service is for users aged 18 and over. Photos of people detected as under 18 are not processed.</p>
+      <p>The Service is for users aged 18 and over, and you must confirm that you are 18 or older before using it. Only upload photos of yourself or of an adult who has given explicit consent; do not upload photos of anyone under 18.</p>
 
       <h2>9. Your rights</h2>
       <p>
