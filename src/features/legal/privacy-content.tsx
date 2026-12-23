@@ -85,7 +85,38 @@ function PrivacyTr() {
       </ul>
       <p>Fotoğraflarınızı reklam, profil çıkarma veya yapay zekâ modeli eğitimi için kullanmayız.</p>
 
-      <h2>4. Hizmet sağlayıcılar</h2>
+      <h2 id="face-data">4. Yüz verileri</h2>
+      <ul>
+        <li>
+          <b>Topladığımız yüz verisi:</b> Yalnızca sizin çektiğiniz veya seçtiğiniz yüz fotoğrafı (selfie). Uygulama Face ID,
+          TrueDepth kamera, ARKit veya yüz takibi kullanmaz. Yüz geometrisi, yüz haritası, yüz noktaları veya biyometrik şablon
+          oluşturmaz ve saklamaz. Fotoğraflarınızı kimliğinizi tanımak için kullanmayız.
+        </li>
+        <li>
+          <b>Kullanım:</b> Yüz fotoğrafı yalnızca istediğiniz yüz analizini, glow görünümünü veya estetik işlem simülasyonunu
+          üretmek ve güvenlik denetimi yapmak için kullanılır (fotoğrafın tek bir gerçek kişinin selfiesi olduğunu, 18 yaş altı
+          görünmediğini, uygunsuz içerik veya tanınmış bir kamu figürü içermediğini kontrol etmek). Reklam, profil çıkarma, kimlik
+          tespiti veya yapay zekâ modeli eğitimi için kullanılmaz.
+        </li>
+        <li>
+          <b>Paylaşım:</b> Fotoğraf şifreli bağlantıyla (HTTPS) API sunucumuza (Vercel) gönderilir ve yalnızca sonucu üretmek için
+          fal.ai (görsel üretimi) ve Google Gemini API (yüz analizi, selfie doğrulama, içerik denetimi) tarafından işlenir. Yüz
+          verileri satılmaz ve başka hiçbir üçüncü tarafla paylaşılmaz.
+        </li>
+        <li>
+          <b>Saklama yeri:</b> Simülasyon ve görünüm için yüklenen fotoğraf ile sonuç görseli, Supabase üzerindeki erişime kapalı
+          depolamamızda saklanır. Görsellere yalnızca cihaz kimliğinize bağlı, kısa süre sonra geçersiz olan imzalı bağlantılarla
+          erişilir. Yalnızca yüz analizi için gönderilen fotoğraf, analiz sonucu döndükten sonra tarafımızdan saklanmaz.
+        </li>
+        <li>
+          <b>Saklama süresi ve silme:</b> Fotoğraflar ve sonuçlar, geçmişinizde görebilmeniz için siz silene kadar saklanır. Bir
+          sonucu uygulama içinden sildiğinizde, orijinal fotoğraf ve sonuç görseli sunucudan hemen silinir. Tüm yüz verilerinizin
+          silinmesini <Mail /> adresine yazarak isteyebilirsiniz; talepler en geç 30 gün içinde yerine getirilir. Yapay zekâ
+          sağlayıcıları fotoğrafı yalnızca isteğin işlendiği süre boyunca, kendi koşulları çerçevesinde işler.
+        </li>
+      </ul>
+
+      <h2>5. Hizmet sağlayıcılar</h2>
       <p>Verileriniz yalnızca Hizmeti sunmak için aşağıdaki sağlayıcılarla, sözleşmeye dayalı olarak paylaşılır:</p>
       <ul>
         <li>
@@ -103,7 +134,7 @@ function PrivacyTr() {
       </ul>
       <p>Bu sağlayıcıların sunucuları Türkiye dışında (ör. ABD, AB) olabilir.</p>
 
-      <h2>5. Web sitesinde çerezler</h2>
+      <h2>6. Web sitesinde çerezler</h2>
       <ul>
         <li>
           <b>Zorunlu çerezler:</b> cihaz kimliği (<code>aura_did</code>), 18+ ve bilgilendirme onayı (<code>aura_gate</code>,{' '}
@@ -121,24 +152,24 @@ function PrivacyTr() {
         </li>
       </ul>
 
-      <h2>6. Saklama ve silme</h2>
+      <h2>7. Saklama ve silme</h2>
       <p>
         Fotoğraflar ve sonuçlar, geçmişinizde görebilmeniz için saklanır. Bir sonucu uygulama içinden sildiğinizde ilgili görseller
         sunucudan da silinir. Tüm verilerinizin silinmesini <Mail /> adresine yazarak isteyebilirsiniz. Uygulamayı silmek veya
         tarayıcı verilerini temizlemek cihazınızdaki verileri siler.
       </p>
 
-      <h2>7. Yaş sınırı</h2>
+      <h2>8. Yaş sınırı</h2>
       <p>Hizmet 18 yaş ve üzeri kullanıcılar içindir. 18 yaşından küçük olduğu tespit edilen kişilerin fotoğrafları işlenmez.</p>
 
-      <h2>8. Haklarınız</h2>
+      <h2>9. Haklarınız</h2>
       <p>
         Verilerinize erişme, düzeltme, silme ve işlemeye itiraz etme hakkınız vardır. KVKK kapsamındaki haklarınız için{' '}
         <Link href="/kvkk">KVKK Aydınlatma Metni</Link>’ne bakın. GDPR ve CCPA kapsamındaki haklarınızı da <Mail /> adresinden
         kullanabilirsiniz.
       </p>
 
-      <h2>9. Değişiklikler ve iletişim</h2>
+      <h2>10. Değişiklikler ve iletişim</h2>
       <p>
         Bu politikayı güncelleyebiliriz. Güncel tarih sayfanın başında yer alır. Sorularınız için: <Mail />
       </p>
@@ -220,7 +251,38 @@ function PrivacyEn() {
       </ul>
       <p>We do not use your photos for advertising, profiling or training AI models.</p>
 
-      <h2>4. Service providers</h2>
+      <h2 id="face-data">4. Face data</h2>
+      <ul>
+        <li>
+          <b>Face data we collect:</b> only the photo of your face (selfie) that you take or choose. The app does not use Face
+          ID, the TrueDepth camera, ARKit or face tracking. It does not create or store facial geometry, face maps, facial
+          landmarks or biometric templates. We do not use your photos to recognize who you are.
+        </li>
+        <li>
+          <b>Use:</b> the face photo is used only to produce the face analysis, glow look or aesthetic procedure simulation you
+          ask for, and for safety checks (that the photo is a real selfie of one person, that the person does not appear to be
+          under 18, and that it has no inappropriate content or well-known public figure). It is not used for advertising,
+          profiling, identification or training AI models.
+        </li>
+        <li>
+          <b>Sharing:</b> the photo is sent over an encrypted connection (HTTPS) to our API server (Vercel) and processed only to
+          produce your result by fal.ai (image generation) and the Google Gemini API (face analysis, selfie validation and
+          content moderation). Face data is never sold and is not shared with any other third party.
+        </li>
+        <li>
+          <b>Where it is stored:</b> the photo uploaded for a simulation or look and its result image are stored in our private
+          Supabase storage. They can only be opened through signed links tied to your device ID that expire after a short time. A
+          photo sent only for face analysis is not stored by us after the analysis is returned.
+        </li>
+        <li>
+          <b>Retention and deletion:</b> photos and results are kept until you delete them, so you can see them in your history.
+          When you delete a result in the app, its original photo and result image are deleted from the server immediately. You
+          can ask us to delete all your face data by writing to <Mail />; we complete requests within 30 days. AI providers
+          process the photo only for as long as it takes to handle the request, under their own terms.
+        </li>
+      </ul>
+
+      <h2>5. Service providers</h2>
       <p>Your data is shared only with these providers, under contract, to run the Service:</p>
       <ul>
         <li>
@@ -238,7 +300,7 @@ function PrivacyEn() {
       </ul>
       <p>These providers may process data outside your country (e.g. in the US or EU).</p>
 
-      <h2>5. Cookies on this website</h2>
+      <h2>6. Cookies on this website</h2>
       <ul>
         <li>
           <b>Strictly necessary:</b> device ID (<code>aura_did</code>), 18+ and disclaimer confirmation (<code>aura_gate</code>,{' '}
@@ -256,23 +318,23 @@ function PrivacyEn() {
         </li>
       </ul>
 
-      <h2>6. Retention and deletion</h2>
+      <h2>7. Retention and deletion</h2>
       <p>
         Photos and results are kept so you can see them in your history. When you delete a result in the app, its images are
         deleted from the server too. You can ask us to delete all your data by writing to <Mail />. Deleting the app or clearing
         your browser data removes the data stored on your device.
       </p>
 
-      <h2>7. Age limit</h2>
+      <h2>8. Age limit</h2>
       <p>The Service is for users aged 18 and over. Photos of people detected as under 18 are not processed.</p>
 
-      <h2>8. Your rights</h2>
+      <h2>9. Your rights</h2>
       <p>
         You may access, correct or delete your data and object to its processing, including under the GDPR, the CCPA and
         Turkey’s KVKK (see the <Link href="/kvkk">KVKK Disclosure</Link>). Write to <Mail />.
       </p>
 
-      <h2>9. Changes and contact</h2>
+      <h2>10. Changes and contact</h2>
       <p>
         We may update this policy; the date at the top shows the latest version. Questions: <Mail />
       </p>

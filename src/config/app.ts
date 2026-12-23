@@ -33,7 +33,7 @@ export const LEGAL_URLS = {
 export const LEGAL_CONTACT_EMAIL = 'auraglowup@proton.me';
 
 /** Bump when the legal texts change; shown on every legal page. */
-export const LEGAL_UPDATED = '2026-12-22';
+export const LEGAL_UPDATED = '2026-12-23';
 
 /** Image upload contract (§6, §9). */
 export const IMAGE = {
